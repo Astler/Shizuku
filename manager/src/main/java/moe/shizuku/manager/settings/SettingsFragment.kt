@@ -108,8 +108,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         reportBugPreference = findPreference(KEY_REPORT_BUG)!!
 
         batteryOptimizationListener = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            val accepted = SettingsHelper.isIgnoringBatteryOptimizations(requireContext())
-            batteryOptimizationContinuation?.resume(accepted)
+            val continuation = batteryOptimizationContinuation ?: return@registerForActivityResult
+            batteryOptimizationContinuation = null
+            if (continuation.isActive) {
+                continuation.resume(SettingsHelper.isIgnoringBatteryOptimizations(requireContext()))
+            }
         }
 
         startOnBootPreference.apply {

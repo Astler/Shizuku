@@ -148,6 +148,7 @@
     <string name="terminal_tutorial_miui_2">Если вы используете MIUI, вам, возможно, придется
         извлечь файл из папки assets в APK-файле @FORK_APP_NAME@.</string>
     <string name="terminal_tutorial_1">Экспортируйте файлы в новую папку.</string>
+    <string name="shell_tutorial_no_folder_picker">На этом устройстве нет выбора папки. Скопируйте файлы через файловый менеджер.</string>
     <string name="terminal_tutorial_1_description">Будут экспортированы два файла: %1$s и %2$s. Если
         файлы уже существуют в выбранной папке, они будут удалены.</string>
     <string name="terminal_export_files">Экспорт файлов</string>

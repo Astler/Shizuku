@@ -1,9 +1,11 @@
 package moe.shizuku.manager.shell
 
+import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract
 import android.view.View
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import kotlin.math.roundToInt
@@ -110,7 +112,13 @@ class ShellTutorialActivity : AppBarActivity() {
             text3.text = getString(R.string.terminal_tutorial_3)
             command3.text = "sh /path/to/$SH_NAME"
 
-            button1.setOnClickListener { openDocumentsTree.launch(null) }
+            button1.setOnClickListener {
+                try {
+                    openDocumentsTree.launch(null)
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(this@ShellTutorialActivity, R.string.shell_tutorial_no_folder_picker, Toast.LENGTH_LONG).show()
+                }
+            }
             button2.setOnClickListener { v: View -> CustomTabsHelper.launchUrlOrCopy(v.context, Helps.RISH.get()) }
         }
     }

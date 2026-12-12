@@ -41,7 +41,13 @@ class RequestPermissionActivity : AppActivity() {
     }
 
     private fun checkSelfPermission(): Boolean {
-        val permission = Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED
+        val permission = try {
+            Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED
+        } catch (e: IllegalStateException) {
+            LOGGER.e(e, "Shizuku binder lost before the permission check")
+            finish()
+            return false
+        }
         if (permission) return true
 
         val icon = getDrawable(R.drawable.ic_system_icon)
